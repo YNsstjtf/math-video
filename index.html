@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高校数学 | 学習動画</title>
+
+<style>
+:root {
+  color-scheme: light;
+  --ink: #172534;
+  --muted: #667587;
+  --line: #e1e7ed;
+  --accent: #245f9d;
+  --soft: #f6f8fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+header, main, footer {
+  width: min(100% - 48px, 1000px);
+  margin-inline: auto;
+}
+
+/* ヘッダー */
+
+header {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .14em;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.header-note {
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+/* タイトル */
+
+.hero {
+  padding: 72px 0 44px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: var(--accent);
+  margin: 0 0 18px;
+}
+
+h1 {
+  font-size: clamp(34px, 5.8vw, 58px);
+  letter-spacing: .04em;
+  line-height: 1.25;
+  margin: 0 0 20px;
+  font-weight: 750;
+}
+
+.lead {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* 科目選択 */
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: 15px;
+  letter-spacing: .08em;
+  margin: 0;
+}
+
+.count {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.subject {
+  min-height: 176px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+.disabled {
+  background: #f8f9fa;
+  color: #89939f;
+  border-color: #e8ebef;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.number {
+  font-size: 11px;
+  letter-spacing: .15em;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+.name {
+  font-size: 34px;
+  letter-spacing: .03em;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 8px 0;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+/* 公開中の科目 */
+
+.active {
+  border-color: #8eb4dc;
+  background: #f5f9ff;
+  transition: transform .18s,
+              box-shadow .18s,
+              border-color .18s;
+}
+
+.active .number,
+.active .status,
+.active .bottom {
+  color: var(--accent);
+}
+
+.active .name {
+  color: #174b83;
+}
+
+.active:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #245f9d15;
+  border-color: var(--accent);
+}
+
+.active:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.arrow {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* 視聴時の注意事項 */
+
+.note {
+  margin: 24px 0 58px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* フッター */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 34px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .07em;
+}
+
+/* スマートフォン・タブレット対応 */
+
+@media (max-width: 700px) {
+  .subjects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hero {
+    padding: 48px 0 32px;
+  }
+
+  .subject {
+    padding: 12px;
+    min-height: 140px;
+  }
+
+  .name {
+    font-size: clamp(18px, 4.5vw, 29px);
+  }
+
+  .number, .status {
+    font-size: 10px;
+  }
+
+  .bottom {
+    font-size: 10px;
+  }
+
+  header {
+    height: 66px;
+  }
+
+  .header-note {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  header, main, footer {
+    width: calc(100% - 24px);
+  }
+
+  .subject {
+    padding: 9px;
+  }
+
+  .bottom {
+    overflow-wrap: anywhere;
+  }
+
+  .arrow {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active {
+    transition: none;
+  }
+
+  .active:hover {
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <span>MATHEMATICS</span> / VIDEO
+  </div>
+  <div class="header-note">
+    HIGH SCHOOL MATHEMATICS
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">MATHEMATICS LEARNING LIBRARY</p>
+
+    <h1 id="page-title">高校数学 学習動画</h1>
+
+    <p class="lead">
+      自分のペースで，数学を学ぶ。<br>
+      予習・復習に活用する科目を選択してください。
+    </p>
+  </section>
+
+  <section aria-labelledby="subjects-title">
+
+    <div class="section-head">
+      <h2 id="subjects-title">科目を選択</h2>
+      <span class="count">01 / 06 公開中</span>
+    </div>
+
+    <div class="subjects">
+
+      <!-- 数学Ⅰ -->
+      <div class="subject disabled" aria-disabled="true">
+        <div class="top">
+          <span class="number">01</span>
+          <span class="status">準備中</span>
+        </div>
+        <div class="name">数学Ⅰ</div>
+        <div class="bottom">MATHEMATICS I</div>
+      </div>
+
+      <!-- 数学Ⅱ -->
+      <div class="subject disabled" aria-disabled="true">
+        <div class="top">
+          <span class="number">02</span>
+          <span class="status">準備中</span>
+        </div>
+        <div class="name">数学Ⅱ</div>
+        <div class="bottom">MATHEMATICS II</div>
+      </div>
+
+      <!-- 数学Ⅲ：公開中 -->
+      <a class="subject active" href="math3.html">
+        <div class="top">
+          <span class="number">03</span>
+          <span class="status">公開中</span>
+        </div>
+        <div class="name">数学Ⅲ</div>
+        <div class="bottom">
+          <span>学習動画を見る</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <!-- 数学A -->
+      <div class="subject disabled" aria-disabled="true">
+        <div class="top">
+          <span class="number">04</span>
+          <span class="status">準備中</span>
+        </div>
+        <div class="name">数学A</div>
+        <div class="bottom">MATHEMATICS A</div>
+      </div>
+
+      <!-- 数学B -->
+      <div class="subject disabled" aria-disabled="true">
+        <div class="top">
+          <span class="number">05</span>
+          <span class="status">準備中</span>
+        </div>
+        <div class="name">数学B</div>
+        <div class="bottom">MATHEMATICS B</div>
+      </div>
+
+      <!-- 数学C -->
+      <div class="subject disabled" aria-disabled="true">
+        <div class="top">
+          <span class="number">06</span>
+          <span class="status">準備中</span>
+        </div>
+        <div class="name">数学C</div>
+        <div class="bottom">MATHEMATICS C</div>
+      </div>
+
+    </div>
+  </section>
+
+  <p class="note">
+    <svg width="16" height="16" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="1.6" aria-hidden="true">
+      <rect x="5" y="10" width="14" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 018 0v3"/>
+    </svg>
+    <span>
+      学習動画の視聴には，広島県の教育用Googleアカウントでのログインが必要です。
+    </span>
+  </p>
+
+</main>
+
+<footer>
+  <span>MATHEMATICS LEARNING LIBRARY</span>
+  <span>高校数学 学習動画</span>
+</footer>
+
+</body>
+</html>
