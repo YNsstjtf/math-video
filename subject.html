@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>高校数学 | 学習動画</title>
+
+<!-- 共通CSS -->
+<link rel="stylesheet" href="style.css">
+
+<!-- KaTeX -->
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+
+<script defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js">
+</script>
+
+<!-- 共通JavaScript -->
+<script defer src="player.js"></script>
+
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <span>MATHEMATICS</span> / VIDEO
+  </a>
+
+  <a href="index.html" class="back-link">
+    ← 科目一覧
+  </a>
+</header>
+
+<main>
+
+  <!-- 科目タイトル -->
+
+  <section class="hero">
+    <p id="course-en" class="eyebrow"></p>
+    <h1 id="course-title">高校数学</h1>
+
+    <p class="lead">
+      自分のペースで，数学を学ぶ。<br>
+      学習する単元を選択してください。
+    </p>
+  </section>
+
+  <!-- 単元タブ -->
+
+  <nav
+    id="unit-tabs"
+    class="tabs"
+    aria-label="単元選択">
+  </nav>
+
+  <!-- 教材・動画一覧 -->
+
+  <section
+    id="unit-content"
+    class="unit-section"
+    aria-live="polite">
+
+    <p class="loading">教材を読み込んでいます。</p>
+
+  </section>
+
+  <!-- 注意事項 -->
+
+  <p class="note">
+
+    <svg width="16" height="16"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         aria-hidden="true">
+
+      <rect x="5" y="10" width="14" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 018 0v3"/>
+
+    </svg>
+
+    <span>
+      学習動画や教材の閲覧には，広島県の教育用Googleアカウントでの
+      ログインが必要です。
+    </span>
+
+  </p>
+
+</main>
+
+<footer>
+  <span>MATHEMATICS LEARNING LIBRARY</span>
+  <span>高校数学 学習動画</span>
+</footer>
+
+<!-- 動画再生ポップアップ -->
+
+<dialog id="video-dialog"
+        class="video-dialog"
+        aria-labelledby="dialog-title">
+
+  <div class="dialog-header">
+
+    <h2 id="dialog-title"></h2>
+
+    <button id="close-dialog"
+            class="close-button"
+            aria-label="閉じる">
+      ×
+    </button>
+
+  </div>
+
+  <div class="video-frame">
+
+    <iframe
+      id="video-player"
+      title="学習動画"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+  <div class="dialog-footer">
+
+    <div id="dialog-links" class="dialog-links"></div>
+
+    <p class="dialog-note">
+      動画が再生されない場合は，
+      広島県の教育用Googleアカウントでログインした上で，
+      Google Driveで直接開いてください。
+    </p>
+
+  </div>
+
+</dialog>
+
+</body>
+</html>

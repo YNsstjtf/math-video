@@ -1,0 +1,690 @@
+
+/* ========================================
+   高校数学 学習動画
+   共通スタイルシート
+======================================== */
+
+:root {
+  color-scheme: light;
+  --ink: #172534;
+  --muted: #667587;
+  --line: #e1e7ed;
+  --accent: #245f9d;
+  --soft: #f6f8fa;
+  --blue-soft: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+header, main, footer {
+  width: min(100% - 48px, 1000px);
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+header {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .14em;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.back-link {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+/* ========================================
+   科目タイトル
+======================================== */
+
+.hero {
+  padding: 56px 0 36px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: var(--accent);
+  margin: 0 0 16px;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 58px);
+  letter-spacing: .04em;
+  line-height: 1.25;
+  margin: 0 0 16px;
+  font-weight: 750;
+}
+
+.lead {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ========================================
+   単元タブ
+======================================== */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 4px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .18s, color .18s;
+}
+
+.tab:hover {
+  background: #eaf0f7;
+  color: var(--accent);
+}
+
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.tab.unavailable:not(.active) {
+  background: #f7f8f9;
+  color: #89939f;
+}
+
+/* ========================================
+   単元見出し
+======================================== */
+
+.unit-section {
+  padding-top: 32px;
+}
+
+.section-head,
+.lesson-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: .05em;
+}
+
+.lesson-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: .08em;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+/* ========================================
+   単元共通教材
+======================================== */
+
+.materials {
+  padding: 23px;
+  margin-bottom: 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.materials h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  letter-spacing: .06em;
+}
+
+.materials-description {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.material-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  background: var(--blue-soft);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.material-link:hover {
+  border-color: #8eb4dc;
+  background: #edf4fc;
+}
+
+.material-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.material-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.material-meta {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.file-icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.external-arrow {
+  color: var(--accent);
+}
+
+/* ========================================
+   動画カード
+======================================== */
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.lesson-card.ready:hover {
+  border-color: #8eb4dc;
+  box-shadow: 0 8px 24px #245f9d12;
+}
+
+.lesson-open {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.lesson-open:disabled {
+  cursor: default;
+}
+
+/* サムネイル */
+
+.thumbnail {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 12px;
+  background: var(--blue-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.thumbnail.has-image {
+  padding: 0;
+}
+
+.thumbnail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lesson-number {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--accent);
+}
+
+.formula {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(16px, 2vw, 23px);
+  text-align: center;
+}
+
+.formula .katex-display {
+  margin: 0;
+}
+
+.formula .katex {
+  font-size: 1em;
+}
+
+.play-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  transition: background .2s, color .2s;
+}
+
+.lesson-open:not(:disabled):hover .play-icon {
+  background: var(--accent);
+  color: white;
+}
+
+.thumbnail.has-image .play-icon {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #172534cc;
+  border-color: white;
+  color: white;
+}
+
+.pending-label {
+  font-size: 11px;
+  color: #89939f;
+}
+
+/* カード本文 */
+
+.lesson-body {
+  padding: 17px 16px;
+}
+
+.lesson-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.lesson-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.lesson-watch {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.lesson-pending {
+  color: #89939f;
+  font-size: 12px;
+}
+
+.problem-range {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* 動画ごとの教材 */
+
+.lesson-materials {
+  margin-top: auto;
+  padding: 6px 16px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.small-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.small-link + .small-link {
+  border-top: 1px solid var(--line);
+}
+
+.small-link:hover {
+  color: #123f70;
+}
+
+.small-link .external-arrow {
+  margin-left: auto;
+}
+
+/* ========================================
+   準備中・読み込みエラー
+======================================== */
+
+.empty-state {
+  padding: 64px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.empty-state p,
+.loading {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ========================================
+   動画再生ポップアップ
+======================================== */
+
+.video-dialog {
+  width: min(92vw, 960px);
+  max-width: none;
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 80px #0003;
+  overflow: auto;
+}
+
+.video-dialog::backdrop {
+  background: #172534b3;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+}
+
+.dialog-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.close-button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 24px;
+}
+
+.close-button:hover {
+  background: #e5eaf0;
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #202124;
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.dialog-footer {
+  padding: 18px 22px;
+}
+
+.dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dialog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.dialog-link:hover {
+  background: #eaf0f7;
+}
+
+.dialog-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ========================================
+   注意事項・フッター
+======================================== */
+
+.note {
+  margin: 28px 0 50px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 34px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .07em;
+}
+
+/* ========================================
+   レスポンシブ対応
+======================================== */
+
+@media (max-width: 760px) {
+
+  header {
+    height: 66px;
+  }
+
+  .hero {
+    padding: 40px 0 28px;
+  }
+
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .materials {
+    padding: 16px;
+  }
+
+  .lesson-title {
+    font-size: 14px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  header, main, footer {
+    width: calc(100% - 28px);
+  }
+
+  .material-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-grid {
+    gap: 10px;
+  }
+
+  .lesson-body {
+    padding: 12px;
+  }
+
+  .lesson-meta {
+    flex-wrap: wrap;
+  }
+
+  .lesson-materials {
+    padding-inline: 12px;
+  }
+
+  .thumbnail {
+    gap: 6px;
+    min-height: 112px;
+  }
+
+  .formula {
+    font-size: 14px;
+    min-height: 30px;
+  }
+
+  .play-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dialog-header,
+  .dialog-footer {
+    padding: 14px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+    transition: none !important;
+  }
+
+}
