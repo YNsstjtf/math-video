@@ -688,3 +688,47 @@ footer {
   }
 
 }
+
+/* シンプルな動画サムネイル */
+
+.thumbnail {
+  gap: 16px;
+}
+
+.thumbnail .play-icon {
+  width: 54px;
+  height: 54px;
+}
+
+.thumbnail .play-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.thumbnail-subject {
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+
+  .thumbnail {
+    gap: 9px;
+  }
+
+  .thumbnail .play-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .thumbnail .play-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .thumbnail-subject {
+    font-size: 8px;
+  }
+
+}

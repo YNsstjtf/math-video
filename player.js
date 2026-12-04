@@ -347,42 +347,38 @@ function renderLesson(lesson, index) {
   const thumbnailURL = safeURL(lesson.thumbnail);
 
   const thumbnail = thumbnailURL
-    ? `
-      <span class="thumbnail has-image">
+  ? `
+    <span class="thumbnail has-image">
 
-        <img
-          class="thumbnail-image"
-          src="${escapeHTML(thumbnailURL)}"
-          alt=""
-          loading="lazy">
+      <img
+        class="thumbnail-image"
+        src="${escapeHTML(thumbnailURL)}"
+        alt=""
+        loading="lazy">
 
-        ${ready ? playIcon : ""}
+      ${ready ? playIcon : ""}
 
+    </span>
+  `
+  : `
+    <span class="thumbnail">
+
+      <span class="lesson-number">
+        LESSON ${number}
       </span>
-    `
-    : `
-      <span class="thumbnail">
 
-        <span class="lesson-number">
-          LESSON ${number}
-        </span>
+      ${ready
+        ? playIcon
+        : '<span class="pending-label">準備中</span>'}
 
-        <span class="formula"
-              data-formula="${escapeHTML(lesson.formula || "")}">
-
-          ${escapeHTML(
-            lesson.formulaText ||
-            lesson.title
-          )}
-
-        </span>
-
-        ${ready
-          ? playIcon
-          : '<span class="pending-label">準備中</span>'}
-
+      <span class="thumbnail-subject">
+        ${escapeHTML(
+          document.getElementById("course-en").textContent
+        )}
       </span>
-    `;
+
+    </span>
+  `;
 
   return `
     <article class="lesson-card ${ready ? "ready" : ""}">
@@ -443,55 +439,6 @@ function renderLesson(lesson, index) {
 
 }
 
-/* ========================================
-   KaTeXによる数式描画
-======================================== */
-
-function renderFormulas() {
-
-  if (typeof katex === "undefined") return;
-
-  content.querySelectorAll("[data-formula]")
-    .forEach(element => {
-
-      const formula = element.dataset.formula;
-
-      if (!formula) return;
-
-      const fallback = element.textContent;
-
-      try {
-
-        katex.render(formula, element, {
-          displayMode: true,
-          throwOnError: true,
-          trust: false
-        });
-
-        // 数式がカード幅を超える場合は縮小する
-
-        const math = element.querySelector(".katex");
-
-        if (math && math.scrollWidth > element.clientWidth) {
-
-          const ratio =
-            element.clientWidth / math.scrollWidth;
-
-          math.style.fontSize = `${ratio * 0.96}em`;
-
-        }
-
-      } catch (error) {
-
-        element.textContent = fallback;
-
-        console.warn("数式描画エラー", formula, error);
-
-      }
-
-    });
-
-}
 
 /* ========================================
    準備中の表示
@@ -636,7 +583,7 @@ function renderUnit(unitId) {
 
   `;
 
-  renderFormulas();
+
 
   content.querySelectorAll(".lesson-open")
     .forEach(button => {
