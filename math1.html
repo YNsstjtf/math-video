@@ -1122,8 +1122,8 @@ function renderEmptyState() {
 function renderUnit(unitId) {
 
   const unit =
-    MATH2_UNITS.find(item => item.id === unitId)
-    || MATH2_UNITS[0];
+    MATH1_UNITS.find(item => item.id === unitId)
+    || MATH1_UNITS[0];
 
   currentUnit = unit;
 
@@ -1200,7 +1200,7 @@ function renderUnit(unitId) {
 
 function renderTabs() {
 
-  tabs.innerHTML = MATH2_UNITS.map(unit => {
+  tabs.innerHTML = MATH1_UNITS.map(unit => {
 
     const available = (unit.lessons || []).some(
       lesson => Boolean(safeURL(lesson.video))
@@ -1355,7 +1355,7 @@ function loadUnitFromHash() {
 
   const unitId = location.hash.slice(1);
 
-  renderUnit(unitId || MATH2_UNITS[0].id);
+  renderUnit(unitId || MATH1_UNITS[0].id);
 
 }
 
@@ -1366,9 +1366,9 @@ window.addEventListener("hashchange", loadUnitFromHash);
 ============================== */
 
 if (
-  typeof MATH2_UNITS !== "undefined" &&
-  Array.isArray(MATH2_UNITS) &&
-  MATH2_UNITS.length
+  typeof MATH1_UNITS !== "undefined" &&
+  Array.isArray(MATH1_UNITS) &&
+  MATH1_UNITS.length
 ) {
 
   renderTabs();
