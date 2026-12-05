@@ -10,6 +10,7 @@ window.COURSE_DATA = {
     {
       "id": "geometry",
       "title": "図形の性質",
+      "symbol": "AB : AC",
       "lessons": [
         {
           "title": "三角形の角の二等分線と辺の比",
@@ -20,6 +21,7 @@ window.COURSE_DATA = {
         },
         {
           "title": "三角形の五心",
+          "symbol": "△ ABC",
           "video": "https://drive.google.com/file/d/14WXzzMcKu76vtq9rUmOpVv5M4z9xGrwQ/view?usp=drive_link",
           "duration": "20:08",
           "worksheet": "https://drive.google.com/file/d/1iYiDi2Sfd6U823FexhKY9sdcMnEyd4TP/view?usp=drive_link",
@@ -27,6 +29,7 @@ window.COURSE_DATA = {
         },
         {
           "title": "チェバ・メネラウスの定理",
+          "symbol": "x · y · z = 1",
           "video": "https://drive.google.com/file/d/1mYCNBgdxy8m2K1GRrGqFQug0Z2VJ3O-4/view?usp=drive_link",
           "duration": "8:55",
           "worksheet": "https://drive.google.com/file/d/1wpbkzUtbW1Qyayr-fSLMWfk_q8rZ3jUW/view?usp=drive_link",
@@ -34,6 +37,7 @@ window.COURSE_DATA = {
         },
         {
           "title": "三角形の辺と角・三角形の成立条件",
+          "symbol": "a + b > c",
           "video": "https://drive.google.com/file/d/1RnYHhOel8csxcwe-9LSmYZmfb58dyRu_/view?usp=drive_link",
           "duration": "9:38",
           "worksheet": "https://drive.google.com/file/d/1_yr5cBzThB74Y7co5awMBNptGJAU3y7g/view?usp=drive_link",
@@ -42,12 +46,15 @@ window.COURSE_DATA = {
         {
           "title": "円に内接する四角形・円の接線",
           "video": "https://drive.google.com/file/d/1WjaWAjQpEx5LfRXWkmyObrZ9A1K_I7yY/view?usp=drive_link",
+          "symbol": "α + β = 180°",
           "duration": "9:06",
           "worksheet": "https://drive.google.com/file/d/19GuoHJAfHn7DB_DgDkzb7vRZ7ZZtpjbE/view?usp=drive_link",
           "answer": "https://drive.google.com/file/d/1NAPVZW862rpUsEschjdv72YvYfvNG_D-/view?usp=drive_link"
         },
         {
           "title": "接弦定理・方べきの定理",
+          "symbol": "r₁ + r₂",
+          "symbol": "PA · PB",
           "video": "https://drive.google.com/file/d/1kw83hT_831clvAvxqyhc1Qbv7aroOiL8/view?usp=drive_link",
           "duration": "10:02",
           "worksheet": "https://drive.google.com/file/d/1ok-c43Yb3dDFQXIbBhCwtLqBYkX6Wpxg/view?usp=drive_link",
