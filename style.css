@@ -736,3 +736,61 @@ footer {
   }
 
 }
+
+/* 動画カード本文の余白調整 */
+
+.lesson-body {
+  display: block;
+  width: 100%;
+  padding: 18px 18px 16px;
+}
+
+.lesson-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+
+.lesson-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lesson-watch {
+  white-space: nowrap;
+}
+
+/* 教材リンク部分の余白 */
+
+.lesson-materials {
+  padding: 6px 18px 12px;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+
+.small-link {
+  padding: 12px 0;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 480px) {
+  .lesson-body {
+    padding: 12px;
+  }
+
+  .lesson-title {
+    font-size: 14px;
+  }
+
+  .lesson-materials {
+    padding: 6px 12px 10px;
+  }
+}
