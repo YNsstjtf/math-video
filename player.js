@@ -346,7 +346,7 @@ function renderLesson(lesson, index) {
 
   const thumbnailURL = safeURL(lesson.thumbnail);
 
-  const thumbnail = thumbnailURL
+ const thumbnail = thumbnailURL
   ? `
     <span class="thumbnail has-image">
 
@@ -367,19 +367,16 @@ function renderLesson(lesson, index) {
         LESSON ${number}
       </span>
 
+      <span class="math-symbol">
+        ${escapeHTML(lesson.symbol || "∑")}
+      </span>
+
       ${ready
         ? playIcon
         : '<span class="pending-label">準備中</span>'}
 
-      <span class="thumbnail-subject">
-        ${escapeHTML(
-          document.getElementById("course-en").textContent
-        )}
-      </span>
-
     </span>
   `;
-
   return `
     <article class="lesson-card ${ready ? "ready" : ""}">
 
