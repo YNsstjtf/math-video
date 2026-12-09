@@ -7,8 +7,8 @@ window.COURSE_DATA = {
       "title": "数列の極限",
 
       // 単元共通の予習問題・解答
-      "worksheet": "ここに予習問題PDFの共有リンクを貼る",
-      "answer": "ここに解答PDFの共有リンクを貼る",
+      "worksheet": "https://drive.google.com/file/d/1eTnWKVjQfvLZTIE4-a8kYkvYnT8mYdDf/view?usp=drive_link",
+      "answer": "https://drive.google.com/file/d/1R39K3z8rWrsSH6YfL2Op5ejgXFky5uYv/view?usp=drive_link",
       "materialNote": "この単元の予習問題と解答です。全6回の学習動画に対応しています。冬休み課題は，これらの問題がすべて解けるようになることです。",
 
       "lessons": [
