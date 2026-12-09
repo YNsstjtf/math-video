@@ -132,6 +132,28 @@
   </div>
 
 </dialog>
+<!-- アクセス解析 -->
+<script>
+  const gcCourse = new URLSearchParams(location.search)
+    .get("course") || "math1";
+
+  const gcTitles = {
+    math1: "数学Ⅰ",
+    math2: "数学Ⅱ",
+    math3: "数学Ⅲ",
+    mathA: "数学A",
+    mathB: "数学B",
+    mathC: "数学C"
+  };
+
+  window.goatcounter = {
+    path: location.pathname + "?course=" + gcCourse,
+    title: gcTitles[gcCourse] || "高校数学"
+  };
+</script>
+
+<script data-goatcounter="https://ynsstjtf.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 
 </body>
 </html>
