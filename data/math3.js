@@ -29,10 +29,10 @@ window.COURSE_DATA = {
         },
 
         {
-          "title": "はさみうちの定理・無限等比数列",
+          "title": "はさみうちの原理と無限等比数列",
           "symbol": "aₙ ≦ cₙ ≦ bₙ",
-          "video": "",
-          "duration": "",
+          "video": "https://drive.google.com/file/d/1BHB9TmCuPAHAxzJefagyrNs_FTsnpG12/view?usp=drive_link",
+          "duration": "15:11",
           "worksheet": "",
           "answer": ""
         },
@@ -40,8 +40,8 @@ window.COURSE_DATA = {
         {
           "title": "無限級数①",
           "symbol": "∑ aₙ",
-          "video": "",
-          "duration": "",
+          "video": "https://drive.google.com/file/d/1I1sKq71thfM0Mu_yOOy9Bk79GrEBs9De/view?usp=drive_link",
+          "duration": "08:23",
           "worksheet": "",
           "answer": ""
         },
@@ -49,8 +49,8 @@ window.COURSE_DATA = {
         {
           "title": "無限級数②",
           "symbol": "Sₙ → S",
-          "video": "",
-          "duration": "",
+          "video": "https://drive.google.com/file/d/1Ez8lr7gzGaJ-xEjRlPDSu2_SZRIF2iZc/view?usp=drive_link",
+          "duration": "08:23",
           "worksheet": "",
           "answer": ""
         }
